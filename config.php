@@ -74,6 +74,11 @@ function db() {
         $file = __DIR__ . '/database.sql';
         if (!is_readable($file)) die('Cannot read database.sql — make sure the whole folder was copied.');
         $sql = preg_replace('#/\*.*?\*/#s', '', file_get_contents($file));
+        // InfinityFree and other shared hosts provide a database name created by
+        // the control panel, so ignore database-level CREATE/DROP/USE statements.
+        $sql = preg_replace('/^\s*DROP\s+DATABASE\b[^;]*;\s*/mi', '', $sql);
+        $sql = preg_replace('/^\s*CREATE\s+DATABASE\b[^;]*;\s*/mi', '', $sql);
+        $sql = preg_replace('/^\s*USE\s+[^;]+;\s*/mi', '', $sql);
         if (!$c->multi_query($sql)) die('Setup failed: ' . htmlspecialchars($c->error));
         do { if ($r = $c->store_result()) $r->free(); } while ($c->more_results() && $c->next_result());
         if ($c->errno) die('Setup error: ' . htmlspecialchars($c->error));
