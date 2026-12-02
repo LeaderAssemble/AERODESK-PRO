@@ -137,7 +137,7 @@ VIEWS.dashboard = async (host)=>{
       <h2>Welcome back, ${esc(AERO.me)} 👋</h2>
       <p>${ROLE==='admin'?'Full control over passengers, agencies, flights, bookings, users and audit logs.':ROLE==='agent'?'Book &amp; manage tickets, run reports and export data for your passengers.':'Search flights, view your bookings and download your boarding passes.'}</p>
       <p style="margin-top:10px;font-family:Sora;font-weight:700;letter-spacing:.4px">
-        ✨ Designed by <span style="color:#fff">ANSH KUMAR SINGH</span></p>
+        ✨ Designed by <span style="color:#fff">ANIKET SINGH YADAV</span></p>
       <button class="hero-cta" id="goSearch">Book a flight →</button>
     </div>`;
 
@@ -620,7 +620,7 @@ VIEWS.about = async (host)=>{
     <div class="hero" style="background:linear-gradient(120deg,#4338ca,#7c3aed 55%,#0891b2)">
       <div class="plane"><svg viewBox="0 0 24 24"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg></div>
       <h2>Designed &amp; Developed by</h2>
-      <p style="font-family:Sora;font-size:28px;font-weight:800;color:#fff;margin-top:6px;letter-spacing:.5px">Ansh Kumar Singh</p>
+      <p style="font-family:Sora;font-size:28px;font-weight:800;color:#fff;margin-top:6px;letter-spacing:.5px">Aniket Singh Yadav</p>
       <p style="opacity:.9">Full-stack web application built with PHP, MySQL, HTML, CSS &amp; JavaScript.</p>
     </div>
 
@@ -659,7 +659,7 @@ VIEWS.about = async (host)=>{
 
     <div class="card" style="margin-top:18px;text-align:center">
       <div style="font-family:Sora;font-weight:700">CSIT-405 DBMS &middot; Passenger Flight Booking Through Agency</div>
-      <p style="color:var(--muted);margin-top:4px">Sagar Institute of Research and Technology &nbsp;·&nbsp; Designed &amp; Developed by <b style="color:var(--ink)">Ansh Kumar Singh</b></p>
+      <p style="color:var(--muted);margin-top:4px">Sagar Institute of Research and Technology &nbsp;·&nbsp; Designed &amp; Developed by <b style="color:var(--ink)">Aniket Singh Yadav</b></p>
     </div>
   </div>`;
 };

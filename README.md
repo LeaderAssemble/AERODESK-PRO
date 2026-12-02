@@ -74,8 +74,26 @@ The database creates and seeds itself automatically on first load.
 
 **Login:** `admin` / `admin123`
 
-> Different MySQL credentials? Edit the `DB_*` constants at the top of `config.php`.
+> Different local MySQL credentials? Set the `DB_*` constants in `config.local.php`.
 > Want to import the SQL manually instead? phpMyAdmin → Import → `database.sql`.
+
+## ☁️ Shared hosting
+
+For hosts that do not provide PHP environment variables, create an untracked
+`config.local.php` beside `config.php` with the database settings:
+
+```php
+<?php
+define('APP_DEBUG', false);
+define('DB_HOST', 'your-mysql-host');
+define('DB_PORT', 3306);
+define('DB_USER', 'your-database-user');
+define('DB_PASS', 'your-database-password');
+define('DB_NAME', 'your-full-database-name');
+```
+
+`config.local.php` is ignored by Git. Never commit it or publish its credentials.
+The first request imports `database.sql` into the selected database.
 
 ---
 

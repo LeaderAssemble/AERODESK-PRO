@@ -3,7 +3,7 @@
 **Project:** AeroDesk — Passenger Flight Booking Through Agency
 **Course:** CSIT-405 DBMS Case Study · Sagar Institute of Research and Technology
 **Stack:** HTML · CSS · JavaScript · PHP · MySQL · XAMPP
-**Designed & Developed by:** Ansh Kumar Singh
+**Designed & Developed by:** Aniket Singh Yadav
 
 > This is an exhaustive list of every type of question that can be asked in a
 > viva, lab exam, interview or project defense — grouped by topic, with short
@@ -25,7 +25,7 @@
 11. What future enhancements are possible? → Online payments, OTP/email/SMS, real-time status, mobile app, AI recommendations.
 12. Is this a real or academic project? → Academic DBMS case study, built to production-style quality.
 13. How long did it take to build? → (Your answer — e.g. a few weeks across design, coding, testing.)
-14. Did you work alone or in a team? → I worked on this project: Ansh Kumar Singh.
+14. Did you work alone or in a team? → I worked on this project: Aniket Singh Yadav.
 15. What is unique about your project? → Glassmorphism UI, role-based dashboards, live SQL Lab, PDF tickets, audit logs, fully responsive.
 
 ---
@@ -283,4 +283,4 @@
 *Exam tip: Be ready to (1) open the ER relationships, (2) run any of the 30 queries
 live in the SQL Lab, (3) log in as each role to show different access, and
 (4) explain normalization using your own tables.*
-*Designed & Developed by Ansh Kumar Singh.*
+*Designed & Developed by Aniket Singh Yadav.*

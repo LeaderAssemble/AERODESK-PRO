@@ -18,13 +18,13 @@ Project context: It is a web-based Airline Reservation & Booking Management
 System where travel agencies book flights for passengers, admins manage flight
 schedules, and the system demonstrates DBMS concepts. Built with HTML, CSS,
 JavaScript, PHP, MySQL and XAMPP. Course: CSIT-405 DBMS, Sagar Institute of
-Research and Technology. Designed & Developed by Ansh Kumar Singh.
+Research and Technology. Designed & Developed by Aniket Singh Yadav.
 
 Generate these slides:
 
 1. **Title slide** - "AeroDesk - Passenger Flight Booking Through Agency",
    subtitle "Airline Reservation & Booking Management System", a flat plane/
-   ticket graphic, and "Designed & Developed by Ansh Kumar Singh -
+   ticket graphic, and "Designed & Developed by Aniket Singh Yadav -
    CSIT-405 DBMS, Sagar Institute of Research and Technology."
 
 2. **Introduction** - What the project is: a web app for booking flights through
@@ -95,7 +95,7 @@ Generate these slides:
     implementation of DBMS concepts (relational design, SQL, normalization,
     joins) in a real-world airline booking scenario, with a secure, role-based,
     responsive web application. End with "Thank You - Designed & Developed by
-    Ansh Kumar Singh."
+    Aniket Singh Yadav."
 
 Keep text concise and bullet-based, use consistent iconography, add simple charts
 where relevant (e.g. bookings by destination, role comparison table), and keep
@@ -112,4 +112,4 @@ the blue/cyan/violet tech theme throughout.
   Limitations, or Schema + ER).
 - Export to **PDF or PPTX** from Gamma for submission.
 
-*Project: AeroDesk - Passenger Flight Booking Through Agency · Ansh Kumar Singh*
+*Project: AeroDesk - Passenger Flight Booking Through Agency · Aniket Singh Yadav*

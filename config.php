@@ -4,31 +4,38 @@
    Edit the four DB_* constants if your MySQL credentials differ.
    ===================================================================== */
 
-/* Show errors instead of a blank white screen.
-   (Set both to '0' for production once everything works.) */
-error_reporting(E_ALL);
-ini_set('display_errors', '1');
+// Keep hosting credentials outside the public Git repository.
+$localConfig = __DIR__ . '/config.local.php';
+if (is_file($localConfig)) {
+    require_once $localConfig;
+}
 
-/* Last-resort catcher: if a fatal error happens, show it instead of a
-   blank white page. */
-register_shutdown_function(function(){
-    $e = error_get_last();
-    if ($e && in_array($e['type'], [E_ERROR, E_PARSE, E_CORE_ERROR, E_COMPILE_ERROR])) {
-        if (!headers_sent()) header('Content-Type: text/html; charset=utf-8');
-        echo '<div style="font-family:system-ui,sans-serif;max-width:640px;margin:50px auto;'
-           . 'padding:24px;border:1px solid #fca5a5;border-radius:14px;background:#fff5f5;color:#991b1b">'
-           . '<h2 style="margin:0 0 8px">⚠️ PHP error caught</h2><p style="color:#444">'
-           . htmlspecialchars($e['message']) . '</p><p style="color:#777;font-size:13px">'
-           . htmlspecialchars($e['file']) . ' : line ' . (int)$e['line']
-           . '</p><p style="color:#444;font-size:13px">Open <a href="diag.php">diag.php</a> for a full self-check.</p></div>';
-    }
-});
+if (!defined('APP_DEBUG')) {
+    $debugEnv = getenv('APP_DEBUG');
+    define('APP_DEBUG', $debugEnv !== false ? $debugEnv === '1' : !is_file($localConfig));
+}
+error_reporting(APP_DEBUG ? E_ALL : 0);
+ini_set('display_errors', APP_DEBUG ? '1' : '0');
 
-define('DB_HOST', getenv('MYSQLHOST') ?: getenv('DB_HOST') ?: 'localhost');
-define('DB_PORT', (int)(getenv('MYSQLPORT') ?: getenv('DB_PORT') ?: 3306));
-define('DB_USER', getenv('MYSQLUSER') ?: getenv('DB_USER') ?: 'root');
-define('DB_PASS', getenv('MYSQLPASSWORD') !== false ? getenv('MYSQLPASSWORD') : (getenv('DB_PASS') ?: ''));
-define('DB_NAME', getenv('MYSQLDATABASE') ?: getenv('DB_NAME') ?: 'aerodesk');
+if (APP_DEBUG) {
+    register_shutdown_function(function(){
+        $e = error_get_last();
+        if ($e && in_array($e['type'], [E_ERROR, E_PARSE, E_CORE_ERROR, E_COMPILE_ERROR])) {
+            if (!headers_sent()) header('Content-Type: text/html; charset=utf-8');
+            echo '<div style="font-family:system-ui,sans-serif;max-width:640px;margin:50px auto;'
+               . 'padding:24px;border:1px solid #fca5a5;border-radius:14px;background:#fff5f5;color:#991b1b">'
+               . '<h2 style="margin:0 0 8px">PHP error caught</h2><p style="color:#444">'
+               . htmlspecialchars($e['message']) . '</p><p style="color:#777;font-size:13px">'
+               . htmlspecialchars($e['file']) . ' : line ' . (int)$e['line'] . '</p></div>';
+        }
+    });
+}
+
+if (!defined('DB_HOST')) define('DB_HOST', getenv('MYSQLHOST') ?: getenv('DB_HOST') ?: 'localhost');
+if (!defined('DB_PORT')) define('DB_PORT', (int)(getenv('MYSQLPORT') ?: getenv('DB_PORT') ?: 3306));
+if (!defined('DB_USER')) define('DB_USER', getenv('MYSQLUSER') ?: getenv('DB_USER') ?: 'root');
+if (!defined('DB_PASS')) define('DB_PASS', getenv('MYSQLPASSWORD') !== false ? getenv('MYSQLPASSWORD') : (getenv('DB_PASS') ?: ''));
+if (!defined('DB_NAME')) define('DB_NAME', getenv('MYSQLDATABASE') ?: getenv('DB_NAME') ?: 'aerodesk');
 
 mysqli_report(MYSQLI_REPORT_OFF);
 
@@ -36,14 +43,12 @@ function db() {
     static $c = null;
     if ($c instanceof mysqli) return $c;
 
-    // Try several common XAMPP connection targets so it "just works".
-    // Each attempt has a short timeout, so the page can NEVER hang forever.
-    $targets = [
-        ['localhost',  DB_PORT],
-        ['127.0.0.1',  DB_PORT],
-        ['localhost',  3307],     // some XAMPP installs use 3307
-        ['127.0.0.1',  3307],
-    ];
+    $targets = [[DB_HOST, DB_PORT]];
+    if (in_array(DB_HOST, ['localhost', '127.0.0.1'], true)) {
+        $targets[] = [DB_HOST === 'localhost' ? '127.0.0.1' : 'localhost', DB_PORT];
+        $targets[] = ['localhost', 3307];
+        $targets[] = ['127.0.0.1', 3307];
+    }
     $lastErr = '';
     foreach ($targets as $t) {
         $try = mysqli_init();
@@ -55,6 +60,11 @@ function db() {
         $c = null;
     }
     if (!($c instanceof mysqli)) {
+        if (!APP_DEBUG) {
+            error_log('AeroDesk MySQL connection failed: ' . $lastErr);
+            http_response_code(500);
+            die('AeroDesk could not connect to its database. Check the hosting database configuration.');
+        }
         die('<div style="font-family:sans-serif;max-width:600px;margin:60px auto;padding:24px;'
           . 'border:1px solid #fbb;border-radius:12px;background:#fff5f5;color:#a00">'
           . '<h2>Cannot connect to MySQL</h2>'
@@ -79,9 +89,25 @@ function db() {
         $sql = preg_replace('/^\s*DROP\s+DATABASE\b[^;]*;\s*/mi', '', $sql);
         $sql = preg_replace('/^\s*CREATE\s+DATABASE\b[^;]*;\s*/mi', '', $sql);
         $sql = preg_replace('/^\s*USE\s+[^;]+;\s*/mi', '', $sql);
-        if (!$c->multi_query($sql)) die('Setup failed: ' . htmlspecialchars($c->error));
+        if (!$c->multi_query($sql)) {
+            $error = 'Database setup failed: ' . $c->error;
+            if (!APP_DEBUG) {
+                error_log('AeroDesk ' . $error);
+                http_response_code(500);
+                die('AeroDesk database setup failed. Check the server error log.');
+            }
+            die(htmlspecialchars($error));
+        }
         do { if ($r = $c->store_result()) $r->free(); } while ($c->more_results() && $c->next_result());
-        if ($c->errno) die('Setup error: ' . htmlspecialchars($c->error));
+        if ($c->errno) {
+            $error = 'Database setup failed: ' . $c->error;
+            if (!APP_DEBUG) {
+                error_log('AeroDesk ' . $error);
+                http_response_code(500);
+                die('AeroDesk database setup failed. Check the server error log.');
+            }
+            die(htmlspecialchars($error));
+        }
         $c->select_db(DB_NAME);
     }
     $c->set_charset('utf8mb4');

@@ -1,2 +1,4 @@
 .env
 *.log
+config.local.php
+.deployment-config-builder.html

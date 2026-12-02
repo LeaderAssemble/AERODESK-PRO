@@ -2,7 +2,7 @@
 
 **Project:** Passenger Flight Booking Through Agency (AeroDesk)
 **Stack:** HTML · CSS · JavaScript · PHP · MySQL · XAMPP
-**By:** Ansh Kumar Singh · CSIT-405 DBMS
+**By:** Aniket Singh Yadav · CSIT-405 DBMS
 
 ---
 
