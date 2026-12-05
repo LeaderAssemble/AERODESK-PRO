@@ -254,7 +254,7 @@ footer{border-top:1px solid var(--line);padding:34px 0;margin-top:30px;color:var
         <div class="big"><span class="c">DEL</span><span class="dash"><svg viewBox="0 0 24 24"><path d="M2 12h18M14 6l6 6-6 6"/></svg></span><span class="c">BOM</span></div>
       </div>
       <div class="body">
-        <div><div class="k">Passenger</div><div class="v">A. K. Singh</div></div>
+        <div><div class="k">Passenger</div><div class="v">Aniket Singh Yadav</div></div>
         <div><div class="k">Flight</div><div class="v">AD‑307</div></div>
         <div><div class="k">Gate</div><div class="v">A12</div></div>
       </div>
@@ -349,7 +349,7 @@ footer{border-top:1px solid var(--line);padding:34px 0;margin-top:30px;color:var
       <div class="info glass reveal">
         <h2>Let's talk ✈</h2>
         <div class="cinfo-row"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
-          <div><div class="k">Email</div><div class="v">anshp41105@gmail.com</div></div></div>
+          <div><div class="k">Email</div><div class="v">yadavaniketsingh22@gmail.com</div></div></div>
         <div class="cinfo-row"><span class="ic"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.6A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.4-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.7 2z"/></svg></span>
           <div><div class="k">Phone</div><div class="v">+91 8253051016</div></div></div>
         <div class="cinfo-row"><span class="ic"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
