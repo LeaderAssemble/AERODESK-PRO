@@ -21,6 +21,9 @@ time the page loads — no manual import needed.
 ------------------------------------------------------------
 InfinityFree deployment
 ------------------------------------------------------------
+Live website: https://aerodesk.nfy.fyi/
+Sign-in page: https://aerodesk.nfy.fyi/login.php
+
 1. Open the website's htdocs folder in the hosting File Manager/FTP.
 2. Upload the contents of this project folder directly into htdocs
    (not public_html). For a subfolder install, upload into htdocs/aerodesk.

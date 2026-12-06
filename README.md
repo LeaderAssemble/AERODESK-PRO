@@ -8,6 +8,11 @@ Saxena).
 > This is a fresh, redesigned alternative to the earlier `flight-booking-system`
 > app — same database concepts, a far richer UI/UX.
 
+## 🌐 Live site
+
+- Website: https://aerodesk.nfy.fyi/
+- Sign in: https://aerodesk.nfy.fyi/login.php
+
 ![preview](assets/preview.png)
 
 ---
