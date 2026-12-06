@@ -19,6 +19,19 @@ The database (named "aerodesk") is created and filled automatically the first
 time the page loads — no manual import needed.
 
 ------------------------------------------------------------
+InfinityFree deployment
+------------------------------------------------------------
+1. Open the website's htdocs folder in the hosting File Manager/FTP.
+2. Upload the contents of this project folder directly into htdocs
+   (not public_html). For a subfolder install, upload into htdocs/aerodesk.
+3. Create config.local.php beside config.php using the MySQL host, username,
+   password and full database name shown in the hosting control panel.
+4. Open https://your-domain/home.php, or
+   https://your-domain/aerodesk/home.php for the subfolder install.
+   A hosting 404 means the domain or uploaded file location needs checking;
+   verify the domain's document root is this account's htdocs folder.
+
+------------------------------------------------------------
 Troubleshooting
 ------------------------------------------------------------
 * "Cannot connect to MySQL"

@@ -79,6 +79,21 @@ The database creates and seeds itself automatically on first load.
 
 ## ☁️ Shared hosting
 
+### InfinityFree
+
+1. In the InfinityFree File Manager or FTP, open the website's **`htdocs`**
+   folder. This is the web root; do not upload the project into `public_html`.
+2. Upload the **contents** of this project folder (including `home.php`,
+   `index.php`, `config.php`, `database.sql`, and `assets/`) directly into
+   `htdocs`. If you upload the `aerodesk` folder itself instead, open
+   `https://your-domain/aerodesk/home.php`.
+3. In the hosting Control Panel, create a MySQL database and copy its exact
+   host, username, and full database name. Create `config.local.php` beside
+   `config.php` with the settings below, then upload it to `htdocs`.
+4. Open `https://your-domain/home.php`. If the hosting 404 page appears, first
+   confirm the domain is assigned to this hosting account and the PHP files
+   are directly in that domain's `htdocs` folder.
+
 For hosts that do not provide PHP environment variables, create an untracked
 `config.local.php` beside `config.php` with the database settings:
 

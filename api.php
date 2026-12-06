@@ -277,11 +277,41 @@ case 'del_user':
 
 case 'reset_db':
     admin_only();
-    db()->query("DROP DATABASE IF EXISTS ".DB_NAME);
-    $sql=preg_replace('#/\*.*?\*/#s','',file_get_contents(__DIR__.'/database.sql'));
-    db()->multi_query($sql);
-    do{ if($r=db()->store_result())$r->free(); }while(db()->more_results()&&db()->next_result());
     db()->select_db(DB_NAME);
+    @db()->query("SET FOREIGN_KEY_CHECKS=0");
+    foreach (['booking','feedback','audit_logs','users','flight','agency','passenger'] as $table) {
+        @db()->query("DROP TABLE IF EXISTS `$table`");
+    }
+    @db()->query("SET FOREIGN_KEY_CHECKS=1");
+    $sql = aerodesk_setup_sql();
+    if ($sql === false) json_out(['ok'=>false,'error'=>'Cannot read database.sql']);
+    if (!db()->multi_query($sql)) {
+        json_out(['ok'=>false,'error'=>'Database reset failed: '.db()->error]);
+    }
+    do { if ($r=db()->store_result()) $r->free(); } while (db()->more_results() && db()->next_result());
+    if (db()->errno) json_out(['ok'=>false,'error'=>'Database reset failed: '.db()->error]);
+    db()->select_db(DB_NAME);
+    $pidColumn = @db()->query("SHOW COLUMNS FROM users LIKE 'pid'");
+    if ($pidColumn && $pidColumn->num_rows===0) {
+        @db()->query("ALTER TABLE users ADD COLUMN pid VARCHAR(10) DEFAULT NULL");
+    }
+    if ($pidColumn) $pidColumn->free();
+    $demoUsers = [
+        ['admin','admin123','admin',null],
+        ['agent','agent123','agent',null],
+        ['customer','customer123','customer','110'],
+    ];
+    foreach ($demoUsers as $u) {
+        $name = db()->real_escape_string($u[0]);
+        $row = db()->query("SELECT uid FROM users WHERE username='$name' LIMIT 1");
+        if (!$row || $row->num_rows===0) {
+            $hash = db()->real_escape_string(password_hash($u[1], PASSWORD_DEFAULT));
+            $role = db()->real_escape_string($u[2]);
+            $pid = $u[3]===null ? 'NULL' : "'".db()->real_escape_string($u[3])."'";
+            db()->query("INSERT INTO users (username,password,role,pid) VALUES ('$name','$hash','$role',$pid)");
+        }
+        if ($row) $row->free();
+    }
     audit('reset_db','restored sample data');
     json_out(['ok'=>true,'msg'=>'Database reset to sample data']);
 
